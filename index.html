@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Kasir Digital</title>
+  <!-- CSS AOS -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <!-- FontAwesome Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: #f9f9f9;
+      color: #222;
+      scroll-behavior: smooth;
+    }
+
+    /* === HERO === */
+    header {
+      background: url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f') center/cover no-repeat;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+      position: relative;
+    }
+    header::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: 1;
+    }
+    header h1, header p, .typing {
+      position: relative;
+      z-index: 2;
+    }
+    header h1 {
+      font-size: 3rem;
+      margin: 0;
+    }
+    .typing {
+      font-size: 1.5rem;
+      color: #ffd700;
+      margin-top: 10px;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #ffd700;
+      width: 0;
+      animation: typing 4s steps(40, end) forwards, blink 0.7s step-end infinite;
+    }
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    /* === SECTION === */
+    section {
+      padding: 60px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #333;
+    }
+
+    /* === FITUR === */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .feature {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    .feature:hover {
+      transform: translateY(-8px);
+    }
+    .feature i {
+      font-size: 40px;
+      color: #ffd700;
+      margin-bottom: 15px;
+    }
+
+    /* === HARGA === */
+    .pricing {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+    .price-card {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 300px;
+      transition: transform 0.3s;
+    }
+    .price-card:hover {
+      transform: scale(1.05);
+    }
+    .price-card h3 {
+      margin: 0;
+      font-size: 1.5rem;
+      color: #333;
+    }
+    .price-card p {
+      font-size: 1.2rem;
+      margin: 15px 0;
+    }
+    .btn {
+      display: inline-block;
+      background: #25D366;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+      animation: pulse 1.5s infinite;
+    }
+    .btn:hover {
+      background: #1ebe57;
+      transform: scale(1.05);
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+      70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+
+    /* === TESTIMONI === */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .testimonial {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      font-style: italic;
+    }
+    .testimonial strong {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      color: #555;
+    }
+
+    /* === SOSIAL === */
+    .social {
+      text-align: center;
+      margin-top: 30px;
+    }
+    .social a {
+      color: #333;
+      font-size: 28px;
+      margin: 0 15px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+    .social a:hover {
+      color: #ffd700;
+      transform: translateY(-5px) scale(1.2);
+    }
+
+    /* === FOOTER === */
+    footer {
+      background: linear-gradient(135deg, #333, #444);
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <header>
+    <h1>Aplikasi Kasir Digital</h1>
+    <div class="typing">Solusi UMKM Modern & Praktis</div>
+  </header>
+
+  <!-- FITUR -->
+  <section id="fitur" data-aos="fade-up">
+    <h2>Fitur Utama</h2>
+    <div class="features">
+      <div class="feature" data-aos="zoom-in">
+        <i class="fas fa-cash-register"></i>
+        <h3>Transaksi Cepat</h3>
+        <p>Proses transaksi hanya dalam hitungan detik.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in">
+        <i class="fas fa-boxes"></i>
+        <h3>Manajemen Stok</h3>
+        <p>Pantau persediaan barang secara real-time.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in">
+        <i class="fas fa-chart-line"></i>
+        <h3>Laporan Otomatis</h3>
+        <p>Dapatkan laporan keuangan harian & bulanan.</p>
+      </div>
+      <div class="feature" data-aos="zoom-in">
+        <i class="fas fa-users"></i>
+        <h3>Kelola Pelanggan</h3>
+        <p>Simpan data pelanggan untuk promosi.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HARGA -->
+  <section id="harga" data-aos="fade-up">
+    <h2>Paket Harga</h2>
+    <div class="pricing">
+      <div class="price-card" data-aos="flip-left">
+        <h3>Paket Basic</h3>
+        <p>Rp 99.000 / bulan</p>
+        <a href="https://wa.me/62895328145605" target="_blank" class="btn">
+          <i class="fab fa-whatsapp"></i> Pesan
+        </a>
+      </div>
+      <div class="price-card" data-aos="flip-left">
+        <h3>Paket Pro</h3>
+        <p>Rp 1 / item</p>
+        <a href="https://wa.me/62895328145605" target="_blank" class="btn">
+          <i class="fab fa-whatsapp"></i> Pesan
+        </a>
+      </div>
+      <div class="price-card" data-aos="flip-left">
+        <h3>Paket Premium</h3>
+        <p>Rp 1 / item</p>
+        <a href="https://wa.me/62895328145605" target="_blank" class="btn">
+          <i class="fab fa-whatsapp"></i> Pesan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section id="testimoni" data-aos="fade-up">
+    <h2>Testimoni Pelanggan</h2>
+    <div class="testimonials">
+      <div class="testimonial" data-aos="fade-right">
+        "Aplikasi ini sangat membantu usaha kecil saya. Transaksi jadi lebih cepat!"
+        <strong>- Budi, Toko Kelontong</strong>
+      </div>
+      <div class="testimonial" data-aos="fade-up">
+        "Manajemen stok lebih rapi, laporan keuangan langsung otomatis."
+        <strong>- Sari, Warung Makan</strong>
+      </div>
+      <div class="testimonial" data-aos="fade-left">
+        "Paket Premium worth it banget, bisa pantau usaha dari HP!"
+        <strong>- Andi, Cafe Kopi</strong>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section id="kontak" data-aos="fade-up">
+    <h2>Hubungi Kami</h2>
+    <p style="text-align:center;">Siap membantu bisnis Anda berkembang lebih mudah dengan Aplikasi Kasir Digital.</p>
+    <div class="social">
+      <a href="https://facebook.com/username" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com/username" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://tiktok.com/@username" target="_blank"><i class="fab fa-tiktok"></i></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Aplikasi Kasir Digital. All rights reserved.</p>
+  </footer>
+
+  <!-- JS AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+</body>
+</html>
